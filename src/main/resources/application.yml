@@ -1,0 +1,7 @@
+spring:
+  graphql:
+    graphiql:
+      enabled: true
+security:
+  jwt:
+    secret: "dev-secret-please-change-0123456789abcdef"

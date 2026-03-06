@@ -1,0 +1,48 @@
+scalar DateTime
+
+type PaymentTransaction {
+  id: ID!
+  provider: String!
+  providerRef: String!
+  status: String!
+  createdAt: DateTime!
+}
+
+enum PaymentIntentStatus {
+  REQUIRES_CONFIRMATION
+  CONFIRMED
+}
+
+type PaymentIntent {
+  id: ID!
+  amount: Float!          # If your amount is long minor units, we can switch to Int/Long later
+  currency: String!
+  customerId: String!
+  description: String
+  status: PaymentIntentStatus!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  transactions: [PaymentTransaction!]!
+}
+
+input CreatePaymentIntentInput {
+  amount: Float!
+  currency: String!
+  customerId: String!
+  description: String
+  idempotencyKey: String! # include in body for GraphQL (since headers are less convenient)
+}
+
+type CreatePaymentIntentPayload {
+  intent: PaymentIntent!
+  idempotentReplay: Boolean!
+}
+
+type Query {
+  paymentIntent(id: ID!): PaymentIntent
+}
+
+type Mutation {
+  createPaymentIntent(input: CreatePaymentIntentInput!): CreatePaymentIntentPayload!
+  confirmPaymentIntent(id: ID!): PaymentIntent!
+}

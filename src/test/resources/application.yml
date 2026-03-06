@@ -1,0 +1,7 @@
+security:
+  jwt:
+    secret: "test-secret-please-change-0123456789abcdef"
+spring:
+  task:
+    scheduling:
+      enabled: false    
